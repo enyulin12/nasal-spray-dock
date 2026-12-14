@@ -572,7 +572,7 @@ function vTodayEye(){const f=focus(),u=upcoming(),jd=ST.justDone!=null?DOSE.find
  <div class="sec"><h2>今天 ${takenN()} / 4 次</h2>${wcbar(takenN())}<div class="tl">${tl}</div></div>
  ${feel}`}
 /* ---------- feeling faces: drawn like the dock screen; small looping animations (off in calm / reduced motion) ---------- */
-function FACE(i,anim){const A=anim&&!(ST.calm||reduceMo.matches),K='#2A2A2E',N='#F2A27E',run=(s)=>A?s:'';
+function FACE(i,anim){const A=anim&&!ST.calm,K='#2A2A2E',N='#F2A27E',run=(s)=>A?s:'';
  const nose=`<path d="M50 45 L56.5 56 L43.5 56Z" fill="${N}" stroke="${N}" stroke-width="2.5" stroke-linejoin="round"/>`;
  const disc=`<circle cx="50" cy="50" r="48" fill="#F3EEE8"/>`;
  const eye=(x)=>`<circle cx="${x}" cy="38" r="8" fill="#fff"/><g class="pu">${''}<circle cx="${x}" cy="39" r="5" fill="${K}"/><circle cx="${x+1.8}" cy="37" r="1.6" fill="#fff"/></g>`;
@@ -994,7 +994,7 @@ const reduceMo=matchMedia('(prefers-reduced-motion: reduce)');
 if($('#ptimes'))$('#ptimes').innerHTML=TIMES.map(t=>`<button data-act="time" data-v="${t[1]}">${t[0]}</button>`).join('');
 function fit(){const s=innerWidth<=500?1:Math.min(1,(innerHeight-48)/894,(innerWidth-48)/422);document.documentElement.style.setProperty('--s',s)}
 addEventListener('resize',fit);fit();
-const h=location.hash.slice(1),ok=['today','log','care','family','settings','report','alert','done','step-1','step-2','step-3','step-4','step-5','step-6'];
+const h=location.hash.slice(1),ok=['today','log','care','family','settings','report','alert','done','step-1','step-2','step-3','step-4','step-5','step-6','feel'];
 S.scr=ok.includes(h)?h:'today';applyTheme();render();
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{if(ST.theme==='auto'){applyTheme();render(true)}});
 }
