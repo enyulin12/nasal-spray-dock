@@ -364,7 +364,8 @@ h1,h2,h3,p{margin:0}
 .faces.picked .face{opacity:.35}
 .faces.picked .face.on{opacity:1;transform:scale(1.06);box-shadow:0 0 0 2px var(--orange)}
 .mini{display:inline-block;width:22px;height:22px;vertical-align:-6px;margin:0 2px}
-.mini svg{width:100%;height:100%}</style>
+.mini svg{width:100%;height:100%}/* alignment: every page-level line starts at the same x as text inside cards (screen 16 + card 16 = 32) */
+.scr>.hgrp,.scr>.steph,.sec>h2,.sec>.foot,.sec>.note,.sec>p,.scr>.foot,.scr>.note,.scr>p,.scr>h1,.scr>div:not([class])>p.date,.scr>div:not([class])>h1,.feelwrap>p,.feelwrap>h1,.scr>div:not([class])>p{padding-left:16px;padding-right:16px}.scr>div:not([class])>p.foot{padding-left:16px!important;padding-right:16px!important}</style>
 </head>
 <body>
 <div class="wrap">
@@ -398,8 +399,10 @@ h1,h2,h3,p{margin:0}
   
   <h2>頁面</h2>
   <div class="jump"><button data-go="today">今天</button><button data-go="log">紀錄</button><button data-go="care">觀察</button><button data-go="family">平台</button><button data-go="settings">設定</button><button data-go="report">回診摘要</button></div>
-  <h2>鼻噴示範（正確噴法）</h2>
-  <div class="jump"><button data-go="step-1">1 搖一搖</button><button data-go="step-3">3 頭往前低</button><button data-go="step-4">4 朝外側</button><button data-go="step-6">6 放回平台</button><button data-act="spray">切換今天：噴了／沒噴</button><button data-act="reset">重設示範資料</button></div>
+  <h2>示範：使用平台</h2>
+  <div class="jump"><button data-act="demolift">拿起、放回 → 選表情</button><button data-act="unspray">今天還沒噴</button><button data-act="reset">重設示範資料</button></div>
+  <h2>正確噴法（App 內 6 步）</h2>
+  <div class="jump"><button data-go="step-1">1 搖一搖</button><button data-go="step-2">2 擤鼻涕</button><button data-go="step-3">3 頭往前低</button><button data-go="step-4">4 噴嘴朝外側</button><button data-go="step-5">5 換另一邊</button><button data-go="step-6">6 擦乾、放回平台</button></div>
   <p class="sub">規範：Apple 預設字級（內文 17 pt）、主要按鈕 56 pt 膠囊形、卡片圓角 26（健康 App 實測）、暖橘上一律黑字。</p>
  </aside>
 </div>
@@ -515,7 +518,7 @@ function humChart(sp){const W=330,H=120,lo=55,hi=75,X=h=>h/24*W,Y=v=>H-(v-lo)/(h
   <circle cx="${X(n)}" cy="${Y(HUM[n])}" r="5" fill="var(--ink)" stroke="var(--card)" stroke-width="2.5"/></svg>
   <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted);padding-right:26px;margin-top:4px"><span>0 時</span><span>6</span><span>12</span><span>18</span><span>24</span></div>`}
 function vToday(){const sp=ST.sprayed!==false,now=HUM[HUM.length-1],mx=Math.max(...HUM),mn=Math.min(...HUM),mh=HUM.indexOf(mx);
- const hero=sp?`<div class="card hero mission glass">${BADGE}<div class="mtx"><p class="pill p-next">今天</p><p class="t1">已噴藥</p><p class="sub">${SPRAY.t} 放回平台・感覺<span class="mini">${FACE(ST.nfeel??1,false)}</span>「${NFEEL[ST.nfeel??1]}」</p><button class="chip" data-act="refeel" style="margin-top:6px">改感受</button></div>
+ const hero=sp?`<div class="card hero mission glass">${BADGE}<div class="mtx"><p class="pill p-next">今天</p><p class="t1">已噴藥</p><p class="sub">${SPRAY.t} 放回平台</p><p class="sub">感覺 <span class="mini">${FACE(ST.nfeel??1,false)}</span> ${NFEEL[ST.nfeel??1]}</p><button class="chip" data-act="refeel" style="margin-top:6px">改感受</button></div>
    <p class="note">平台自動記下拿起與放回；感受是你在平台螢幕上點的。</p></div>`
   :`<div class="card hero glass"><div class="top"><span class="pill p-due">今天</span></div><p class="t1">還沒有噴藥紀錄</p>
    <p class="note">噴完放回平台就會自動記下來。如果今天不需要噴，可以不用理它。</p>
@@ -903,7 +906,8 @@ document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g
  if(a==='quit'&&S.scr.startsWith('step-')){go('today');return}
  if(a==='nfin'){go('today');toast('放回平台，就會自動記錄');return}
  if(a==='spray'){if(ST.sprayed===false){S.pick=null;go('feel');toast('拿起、噴完、放回：已記下 '+SPRAY.t)}else{ST.sprayed=false;save();render(true)}return}
- if(a==='refeel'){S.pick=null;go('feel');return}
+ if(a==='refeel'||a==='demolift'){S.pick=null;go('feel');return}
+ if(a==='unspray'){ST.sprayed=false;save();go('today');return}
  if(a==='pickfeel'){if(S.pick!=null)return;S.pick=+b.dataset.v;render(true);setTimeout(()=>{ST.nfeel=S.pick;ST.sprayed=true;save();S.pick=null;go('today');toast('已記錄：今天「'+NFEEL[ST.nfeel]+'」')},1300);return}
  if(a==='skipfeel'){ST.sprayed=true;save();S.pick=null;go('today');toast('已記下噴藥，感受略過');return}
  if(a==='fill'){toast('示範：這裡會打開輸入欄');return}
